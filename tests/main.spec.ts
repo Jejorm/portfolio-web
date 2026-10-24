@@ -212,6 +212,38 @@ test.describe('Portfolio Core Experience', () => {
 	})
 })
 
+test.describe('JOM Studio link', () => {
+	const cases = [
+		{
+			path: '/',
+			href: 'https://jomstudio.dev/en/',
+			name: 'JOM Studio, my web studio',
+		},
+		{
+			path: '/es/',
+			href: 'https://jomstudio.dev/',
+			name: 'JOM Studio, mi estudio web',
+		},
+	]
+
+	for (const { path, href, name } of cases) {
+		test(`links to the studio from the contact section and the footer on ${path}`, async ({
+			page,
+		}) => {
+			await page.goto(path)
+
+			for (const region of [page.locator('#contact'), page.locator('footer')]) {
+				const link = region.getByRole('link', { name })
+				await expect(link).toHaveCount(1)
+				await expect(link).toHaveAttribute('href', href)
+				await expect(link).toHaveAttribute('target', '_blank')
+				await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+				await expect(link).toContainText('JOM Studio')
+			}
+		})
+	}
+})
+
 test.describe('Hero call to action', () => {
 	test.use({ viewport: { width: 390, height: 664 } })
 

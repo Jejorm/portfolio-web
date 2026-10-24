@@ -100,6 +100,8 @@ export const ui = {
 			'Enter an email address like name@example.com.',
 		'footer.top': 'Back to top',
 		'footer.rights': 'Jeremy Orellana',
+		'studio.url': 'https://jomstudio.dev/en/',
+		'studio.link.label': 'JOM Studio, my web studio',
 		'seo.title': 'Jeremy Orellana | Full-Stack Developer',
 		'seo.description':
 			'Full-stack developer in Ecuador. I build custom websites and web apps, from idea to production, and take on freelance projects.',
@@ -202,6 +204,8 @@ export const ui = {
 			'Escribe un correo válido, por ejemplo nombre@ejemplo.com.',
 		'footer.top': 'Volver arriba',
 		'footer.rights': 'Jeremy Orellana',
+		'studio.url': 'https://jomstudio.dev/',
+		'studio.link.label': 'JOM Studio, mi estudio web',
 		'seo.title': 'Jeremy Orellana | Desarrollador Full-Stack',
 		'seo.description':
 			'Desarrollador full-stack en Ecuador. Creo páginas web y aplicaciones a medida, desde la idea hasta su publicación. Disponible para proyectos freelance.',
