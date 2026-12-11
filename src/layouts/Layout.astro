@@ -13,12 +13,14 @@ interface Props {
 	title?: string
 	description?: string
 	noindex?: boolean
+	alternates?: { en: string; es: string }
 }
 
 const {
 	title = t('seo.title'),
 	description = t('seo.description'),
 	noindex = false,
+	alternates = { en: '/', es: '/es/' },
 } = Astro.props
 
 const site = Astro.site ?? new URL('https://jeremyo.dev')
@@ -68,9 +70,9 @@ const ogImage = new URL('/og-image.png', site)
 		<meta property="twitter:image" content={ogImage} />
 
 		<!-- I18n -->
-		<link rel="alternate" hreflang="en" href={new URL('/', site)} />
-		<link rel="alternate" hreflang="es" href={new URL('/es/', site)} />
-		<link rel="alternate" hreflang="x-default" href={new URL('/', site)} />
+		<link rel="alternate" hreflang="en" href={new URL(alternates.en, site)} />
+		<link rel="alternate" hreflang="es" href={new URL(alternates.es, site)} />
+		<link rel="alternate" hreflang="x-default" href={new URL(alternates.en, site)} />
 
 		<!-- Favicons -->
 		<link rel="icon" type="image/svg+xml" href="/logo.svg?v=2" />

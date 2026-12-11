@@ -1,0 +1,194 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils'
+
+const lang = getLangFromUrl(Astro.url)
+const t = useTranslations(lang)
+
+const whatsappNumber = '593962942185'
+const whatsappDisplay = '+593 96 294 2185'
+const email = 'hola@jomstudio.dev'
+const whatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(t('studio.whatsapp.message'))}`
+
+const name = t('studio.name')
+const words = name.split(' ')
+
+const services = [
+	t('studio.service.1'),
+	t('studio.service.2'),
+	t('studio.service.3'),
+	t('studio.service.4'),
+	t('studio.service.5'),
+]
+---
+
+<section
+	id="top"
+	class="relative flex min-h-[100dvh] flex-col justify-between overflow-clip pt-24 pb-3 md:pb-5"
+	aria-labelledby="studio-heading"
+>
+	<div class="mx-auto w-full max-w-[1440px] px-4 md:px-8">
+		<p
+			class="line-mask max-w-[22ch] text-display-s leading-[1.08] font-medium tracking-[-0.02em] lg:text-display-m lg:leading-[1.04]"
+			style="--d: 1"
+		>
+			<span>{t('studio.tagline')}</span>
+		</p>
+
+		<p class="mt-8 max-w-[44ch] text-lead text-ink-muted" data-reveal style="--d: 2">
+			{t('studio.intro')}
+		</p>
+
+		<div
+			class="mt-10 flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-8"
+			data-reveal
+			style="--d: 3"
+		>
+			<a
+				href={whatsappHref}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="group inline-flex min-h-14 w-full items-center justify-center gap-4 bg-ink px-8 text-lead font-medium text-paper transition-[background-color,transform] duration-300 hover:bg-accent hover:text-on-accent active:scale-[0.98] sm:w-auto"
+			>
+				{t('studio.whatsapp.label')}
+				<span class="arrow-nudge" aria-hidden="true">↗</span>
+			</a>
+
+			<a
+				href={`mailto:${email}`}
+				class="inline-flex min-h-12 w-full items-center justify-center text-body font-medium text-ink underline decoration-ink-muted decoration-1 underline-offset-[7px] transition-[text-decoration-color] duration-300 hover:decoration-ink sm:w-auto"
+			>
+				{t('studio.email.label')}
+			</a>
+		</div>
+	</div>
+
+	<!-- Same wordmark treatment as the portfolio hero. -->
+	<h1
+		id="studio-heading"
+		class="wordmark wordmark-kinetic line-mask mt-12 px-3 leading-[0.84] whitespace-normal md:px-6 md:text-[14.5vw] md:leading-[0.8] md:whitespace-nowrap"
+		style="--d: 0"
+	>
+		<span>
+			{words.map((word, index) => (
+				<>
+					{index > 0 && ' '}
+					<span class="word">{word}</span>
+				</>
+			))}
+		</span>
+	</h1>
+</section>
+
+<section id="services" class="border-t border-line" aria-labelledby="services-heading">
+	<div
+		class="mx-auto grid max-w-[1440px] grid-cols-1 gap-12 px-4 py-24 md:px-8 md:py-32 lg:grid-cols-12 lg:gap-8"
+	>
+		<h2
+			id="services-heading"
+			class="display text-display-l lg:col-span-4"
+			data-reveal
+		>
+			{t('studio.services.title')}
+		</h2>
+
+		<ul class="lg:col-span-8">
+			{
+				services.map((service, index) => (
+					<li
+						class="border-t border-line py-6 text-title font-medium tracking-tight first:border-t-0 first:pt-0"
+						data-reveal
+						style={`--d: ${index}`}
+					>
+						{service}
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>
+
+<section
+	id="warranty"
+	class="border-t border-line bg-raised"
+	aria-labelledby="warranty-heading"
+>
+	<div
+		class="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-4 py-24 md:px-8 md:py-32 lg:grid-cols-12"
+	>
+		<h2
+			id="warranty-heading"
+			class="display text-display-l lg:col-span-5"
+			data-reveal
+		>
+			{t('studio.warranty.title')}
+		</h2>
+		<p
+			class="max-w-[32ch] text-title leading-[1.2] font-medium tracking-tight lg:col-span-6 lg:col-start-7"
+			data-reveal
+			style="--d: 1"
+		>
+			{t('studio.warranty.body')}
+		</p>
+	</div>
+</section>
+
+<section id="quote" class="border-t border-line" aria-labelledby="quote-heading">
+	<div class="mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-32">
+		<h2 id="quote-heading" class="display text-display-l" data-reveal>
+			{t('studio.quote.title')}
+		</h2>
+		<p class="mt-8 max-w-[36ch] text-lead text-ink-muted" data-reveal style="--d: 1">
+			{t('studio.quote.body')}
+		</p>
+	</div>
+</section>
+
+<section id="contact" class="border-t border-line" aria-labelledby="contact-heading">
+	<div class="mx-auto max-w-[1440px] px-4 py-24 md:px-8 md:py-32">
+		<h2
+			id="contact-heading"
+			class="display type-settle text-poster leading-[0.86]"
+			data-reveal
+		>
+			{t('studio.contact.title')}
+		</h2>
+
+		<div class="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+			<div
+				class="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center sm:gap-8 lg:col-span-5 lg:flex-col lg:items-stretch lg:gap-4"
+				data-reveal
+			>
+				<a
+					href={whatsappHref}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex min-h-14 w-full items-center justify-center gap-4 bg-ink px-8 text-lead font-medium text-paper transition-[background-color,transform] duration-300 hover:bg-accent hover:text-on-accent active:scale-[0.98]"
+				>
+					{t('studio.whatsapp.label')}
+					<span class="arrow-nudge" aria-hidden="true">↗</span>
+				</a>
+				<a
+					href={`mailto:${email}`}
+					class="inline-flex min-h-14 w-full items-center justify-center border border-ink-muted px-8 text-body font-medium text-ink transition-colors hover:border-ink active:scale-[0.98]"
+				>
+					{t('studio.email.label')}
+				</a>
+			</div>
+
+			<dl class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:col-span-6 lg:col-start-7" data-reveal style="--d: 1">
+				<div class="sm:col-span-2">
+					<dt class="meta text-ink-muted">{t('studio.email.heading')}</dt>
+					<dd class="mt-2 text-title font-medium tracking-tight [overflow-wrap:anywhere]">{email}</dd>
+				</div>
+				<div>
+					<dt class="meta text-ink-muted">{t('studio.phone.heading')}</dt>
+					<dd class="mt-2 text-title font-medium tracking-tight">{whatsappDisplay}</dd>
+				</div>
+				<div>
+					<dt class="meta text-ink-muted">{t('studio.languages.heading')}</dt>
+					<dd class="mt-2 text-title font-medium tracking-tight">{t('studio.languages.value')}</dd>
+				</div>
+			</dl>
+		</div>
+	</div>
+</section>

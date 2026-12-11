@@ -14,6 +14,7 @@ export const ui = {
 		'nav.skills': 'Stack',
 		'nav.principles': 'How I work',
 		'nav.contact': 'Contact',
+		'nav.studio': 'JOM Studio',
 		'nav.language': 'Change language',
 		'nav.theme': 'Dark mode',
 		'nav.menu.open': 'Open menu',
@@ -100,6 +101,38 @@ export const ui = {
 			'Enter an email address like name@example.com.',
 		'footer.top': 'Back to top',
 		'footer.rights': 'Jeremy Orellana',
+		'footer.studio': 'JOM Studio',
+		'footer.portfolio': 'Portfolio',
+		'footer.legalName': 'Jeremy Orellana Moscoso Software Studio',
+		'studio.seo.title':
+			'JOM Studio | Web development, design, and custom software',
+		'studio.seo.description':
+			'We design and build websites, booking systems, and custom software, from the idea to a published, working product.',
+		'studio.name': 'JOM Studio',
+		'studio.tagline': 'Web development, design, and custom software.',
+		'studio.intro':
+			'We design and build websites, booking systems, and custom software, from the idea to a published, working product.',
+		'studio.services.title': 'Services',
+		'studio.service.1': 'Bilingual websites, also built for foreign tourists',
+		'studio.service.2': 'Reservation and appointment systems',
+		'studio.service.3': 'Automatic WhatsApp confirmations',
+		'studio.service.4': 'Management dashboards and reports',
+		'studio.service.5': 'Custom software',
+		'studio.warranty.title': 'Warranty',
+		'studio.warranty.body':
+			'Every project includes 6 months of free warranty and maintenance: bug fixes, updates, and minor changes. New features are quoted separately.',
+		'studio.quote.title': 'How we quote',
+		'studio.quote.body':
+			"Every project is quoted individually. Tell us what you need and we'll reply shortly.",
+		'studio.contact.title': 'Contact',
+		'studio.whatsapp.label': 'Message us on WhatsApp',
+		'studio.whatsapp.message':
+			"Hi, I'd like a quote for a project with JOM Studio.",
+		'studio.email.label': 'Email us',
+		'studio.email.heading': 'Email',
+		'studio.phone.heading': 'WhatsApp',
+		'studio.languages.heading': 'Languages',
+		'studio.languages.value': 'Español / English',
 		'seo.title': 'Jeremy Orellana | Full-Stack Developer',
 		'seo.description':
 			'Full-stack developer in Ecuador. I build custom websites and web apps, from idea to production, and take on freelance projects.',
@@ -115,6 +148,7 @@ export const ui = {
 		'nav.skills': 'Tecnologías',
 		'nav.principles': 'Cómo trabajo',
 		'nav.contact': 'Contacto',
+		'nav.studio': 'JOM Studio',
 		'nav.language': 'Cambiar idioma',
 		'nav.theme': 'Modo oscuro',
 		'nav.menu.open': 'Abrir menú',
@@ -202,6 +236,39 @@ export const ui = {
 			'Escribe un correo válido, por ejemplo nombre@ejemplo.com.',
 		'footer.top': 'Volver arriba',
 		'footer.rights': 'Jeremy Orellana',
+		'footer.studio': 'JOM Studio',
+		'footer.portfolio': 'Portafolio',
+		'footer.legalName': 'Jeremy Orellana Moscoso Software Studio',
+		'studio.seo.title':
+			'JOM Studio | Desarrollo web, diseño y software a medida',
+		'studio.seo.description':
+			'Diseñamos y desarrollamos páginas web, sistemas de reservas y software a medida, desde la idea hasta un sitio publicado y funcionando.',
+		'studio.name': 'JOM Studio',
+		'studio.tagline': 'Desarrollo web, diseño y software a medida.',
+		'studio.intro':
+			'Diseñamos y desarrollamos páginas web, sistemas de reservas y software a medida, desde la idea hasta un sitio publicado y funcionando.',
+		'studio.services.title': 'Servicios',
+		'studio.service.1':
+			'Páginas web bilingües, también pensadas para turistas extranjeros',
+		'studio.service.2': 'Sistemas de reservas y citas',
+		'studio.service.3': 'Confirmaciones automáticas por WhatsApp',
+		'studio.service.4': 'Paneles de gestión y reportes',
+		'studio.service.5': 'Software a medida',
+		'studio.warranty.title': 'Garantía',
+		'studio.warranty.body':
+			'Todos los proyectos incluyen 6 meses de garantía y mantenimiento sin costo: corrección de errores, actualizaciones y cambios menores. Las funciones nuevas se cotizan aparte.',
+		'studio.quote.title': 'Cómo cotizamos',
+		'studio.quote.body':
+			'Cada proyecto se cotiza de forma individual. Cuéntanos qué necesitas y te respondemos pronto.',
+		'studio.contact.title': 'Contacto',
+		'studio.whatsapp.label': 'Escríbenos por WhatsApp',
+		'studio.whatsapp.message':
+			'Hola, me gustaría cotizar un proyecto con JOM Studio.',
+		'studio.email.label': 'Escríbenos por correo',
+		'studio.email.heading': 'Correo',
+		'studio.phone.heading': 'WhatsApp',
+		'studio.languages.heading': 'Idiomas',
+		'studio.languages.value': 'Español / English',
 		'seo.title': 'Jeremy Orellana | Desarrollador Full-Stack',
 		'seo.description':
 			'Desarrollador full-stack en Ecuador. Creo páginas web y aplicaciones a medida, desde la idea hasta su publicación. Disponible para proyectos freelance.',

@@ -5,13 +5,22 @@ import { getLangFromUrl, useTranslations } from '../i18n/utils'
 const lang = getLangFromUrl(Astro.url)
 const t = useTranslations(lang)
 
-const home = lang === 'en' ? '/' : `/${lang}/`
+const localeHome = (l: string) => (l === 'en' ? '/' : `/${l}/`)
+const home = localeHome(lang)
+
+// On the studio page the section anchors live on the home page, so they point there.
+const onStudio = /\/studio\/?$/.test(Astro.url.pathname)
+const anchorBase = onStudio ? home : ''
+const localeHref = (l: string) =>
+	onStudio ? `${localeHome(l)}studio/` : localeHome(l)
+
 const links = [
-	{ href: '#projects', label: t('nav.work') },
-	{ href: '#about', label: t('nav.about') },
-	{ href: '#skills', label: t('nav.skills') },
-	{ href: '#principles', label: t('nav.principles') },
-	{ href: '#contact', label: t('nav.contact') },
+	{ href: `${anchorBase}#projects`, label: t('nav.work') },
+	{ href: `${anchorBase}#about`, label: t('nav.about') },
+	{ href: `${anchorBase}#skills`, label: t('nav.skills') },
+	{ href: `${anchorBase}#principles`, label: t('nav.principles') },
+	{ href: `${anchorBase}#contact`, label: t('nav.contact') },
+	{ href: `${home}studio/`, label: t('nav.studio'), current: onStudio },
 ]
 const locales = Object.keys(languages) as (keyof typeof languages)[]
 ---
@@ -36,7 +45,14 @@ const locales = Object.keys(languages) as (keyof typeof languages)[]
 			{
 				links.map((link) => (
 					<li>
-						<a class="link-line text-ink-muted transition-colors hover:text-ink" href={link.href}>
+						<a
+							class:list={[
+								'link-line transition-colors hover:text-ink',
+								link.current ? 'text-ink' : 'text-ink-muted',
+							]}
+							href={link.href}
+							aria-current={link.current ? 'page' : undefined}
+						>
 							{link.label}
 						</a>
 					</li>
@@ -51,7 +67,7 @@ const locales = Object.keys(languages) as (keyof typeof languages)[]
 						<>
 							{i > 0 && <span class="text-ink-muted" aria-hidden="true">/</span>}
 							<a
-								href={l === 'en' ? '/' : `/${l}/`}
+								href={localeHref(l)}
 								hreflang={l}
 								lang={l}
 								aria-current={lang === l ? 'true' : undefined}
@@ -104,7 +120,11 @@ const locales = Object.keys(languages) as (keyof typeof languages)[]
 		{
 			links.map((link) => (
 				<li>
-					<a class="display block py-1 text-display-l" href={link.href}>
+					<a
+						class="display block py-1 text-display-l"
+						href={link.href}
+						aria-current={link.current ? 'page' : undefined}
+					>
 						{link.label}
 					</a>
 				</li>
@@ -116,7 +136,7 @@ const locales = Object.keys(languages) as (keyof typeof languages)[]
 			{
 				locales.map((l) => (
 					<a
-						href={l === 'en' ? '/' : `/${l}/`}
+						href={localeHref(l)}
 						hreflang={l}
 						lang={l}
 						aria-current={lang === l ? 'true' : undefined}

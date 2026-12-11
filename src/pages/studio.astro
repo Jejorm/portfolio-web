@@ -1,0 +1,21 @@
+---
+import Footer from '../components/Footer.astro'
+import Navigation from '../components/Navigation.astro'
+import Studio from '../components/Studio.astro'
+import { useTranslations } from '../i18n/utils'
+import Layout from '../layouts/Layout.astro'
+
+const t = useTranslations('en')
+---
+
+<Layout
+	title={t('studio.seo.title')}
+	description={t('studio.seo.description')}
+	alternates={{ en: '/studio/', es: '/es/studio/' }}
+>
+	<Navigation />
+	<main id="main">
+		<Studio />
+	</main>
+	<Footer studio />
+</Layout>
