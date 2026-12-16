@@ -2,6 +2,8 @@
 
 ## Commands
 
+- Full test suite: `PORT=4399 pnpm test`
+
 Package manager is pnpm; Node >= 22.12.
 
 ```bash
@@ -10,7 +12,7 @@ pnpm build      # static build to dist/
 pnpm preview    # serve the build
 pnpm lint       # biome check . (no writes)
 pnpm check      # biome check --write . (lint + format, applies fixes)
-pnpm test       # Playwright E2E (auto-starts `pnpm dev`, reuses a running server locally)
+pnpm test       # Playwright E2E (auto-starts the dev server on $PORT, default 4321; reuses a running one locally)
 
 pnpm test -g "Vikoma"                          # single test by title
 pnpm test --project=chromium                   # one browser project (chromium | mobile-safari)
